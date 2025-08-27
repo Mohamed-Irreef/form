@@ -1,0 +1,416 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #fafafa;
+  color: #262626;
+}
+
+.instagram-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.instagram-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
+  flex-grow: 1;
+  width: 100%;
+  max-width: 935px;
+  margin: 0 auto;
+}
+
+/* Media query for tablets and larger */
+@media (min-width: 768px) {
+  .instagram-wrapper {
+    flex-direction: row;
+    padding: 32px 20px;
+  }
+}
+
+/* Phone image section */
+.phones-container {
+  position: relative;
+  height: 618px;
+  margin-right: 32px;
+  display: none;
+}
+
+/* Only show phone image on large screens */
+@media (min-width: 1024px) {
+  .phones-container {
+    display: block;
+  }
+}
+
+.phone-image {
+  height: 100%;
+  background-image: url('https://www.instagram.com/static/images/homepage/phones/home-phones.png/1dc085cdb87d.png');
+  background-size: 468.32px 634.15px;
+  background-position: -46px 0;
+  background-repeat: no-repeat;
+  width: 380px;
+}
+
+/* Forms section */
+.forms-container {
+  max-width: 350px;
+  width: 100%;
+  padding: 0 20px;
+}
+
+@media (min-width: 450px) {
+  .forms-container {
+    padding: 0;
+  }
+}
+
+.login-form-container {
+  background-color: #fff;
+  border: 1px solid #dbdbdb;
+  border-radius: 1px;
+  margin-bottom: 10px;
+  padding: 10px 0;
+  width: 100%;
+}
+
+.logo-container {
+  margin: 22px auto 12px;
+  text-align: center;
+}
+
+.instagram-logo {
+  font-family: 'Grand Hotel', cursive;
+  font-size: 42px;
+  color: #262626;
+  margin-bottom: 25px;
+  font-weight: normal;
+  line-height: 1;
+  cursor: default;
+  display: inline-block;
+}
+
+.form-group {
+  margin-bottom: 10px;
+  padding: 0 20px;
+}
+
+@media (min-width: 450px) {
+  .form-group {
+    padding: 0 40px;
+  }
+}
+
+.form-field {
+  margin-bottom: 6px;
+  position: relative;
+}
+
+.insta-input {
+  background: #FAFAFA;
+  height: 36px;
+  border: 1px solid #dbdbdb;
+  border-radius: 3px;
+  width: 100%;
+  padding: 9px 8px 7px;
+  font-size: 12px;
+  color: #262626;
+  outline: none;
+}
+
+.insta-input:focus {
+  border-color: #a8a8a8;
+}
+
+.insta-input::placeholder {
+  color: #8e8e8e;
+  font-size: 12px;
+}
+
+.form-field input:focus + .input-label {
+  transform: scale(.83333) translateY(-10px);
+}
+
+.login-button {
+  background-color: #0095f6;
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 5px 9px;
+  text-align: center;
+  width: 100%;
+  height: 32px;
+  margin-top: 8px;
+  opacity: 0.7;
+}
+
+.login-button.active {
+  opacity: 1;
+}
+
+.spinner {
+  animation: spinner 1s linear infinite;
+  border: 2px solid #fff;
+  border-top-color: transparent;
+  border-radius: 50%;
+  height: 18px;
+  width: 18px;
+  margin: 0 auto;
+}
+
+@keyframes spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 10px 20px 18px;
+}
+
+@media (min-width: 450px) {
+  .divider {
+    margin: 10px 40px 18px;
+  }
+}
+
+.line {
+  background-color: #dbdbdb;
+  flex-grow: 1;
+  height: 1px;
+}
+
+.divider-text {
+  color: #8e8e8e;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 15px;
+  margin: 0 18px;
+  text-transform: uppercase;
+}
+
+.facebook-login {
+  color: #385185;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.facebook-icon {
+  background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAGUSURBVHgBrZI/T8JQFMXPfS1t8AswOLnj4uYiJgwmDiYuJA7+2ODkRhgcHJ2dnFj8C3FydHRxYSNxERcWFxIlbX163+MTUiEkXG5e0vbdc3reufcJOYZzLphMJhsikR8QaUhKOTdN85wp5VNK3TGlgmboxwwGA+SDAeKej/H7O4yYLerSNA3ZnZ2FYDweo16vY+V4D8l2E9FDFQwIlMtl+L4fWKgLYmZxhJpmtNmAZVmYeS20223Rej6Ev1PBhxCf5OUJHcP+/ldprdVqBeZs0nQP0MMRVJI02CuMpf0pQNd1EMGvayvfXZzOQTBNU2SzWcSv1xGdRJjfnZbL5UQul0O3e4vJ5JN9GAZisRiKxSIqlYpguq5DnwYbnU7nd3UXiwWEYYhOp4P5fI5UKoVsNot8Po9GowGHxD0BJvVR5NN0k9frNTzPg+u6mE6ncF0XURSBrC0FXVoKiqIIlmWhVCohkUig1+tBCEH92tqD1ORY6J6tg4ODrwDrJITA8/0DSCkPKQeGmBWr1eq/F/AFlp1wXHYHUe8AAAAASUVORK5CYII=');
+  background-repeat: no-repeat;
+  background-position: -414px -259px;
+  height: 16px;
+  width: 16px;
+  margin-right: 8px;
+}
+
+.forgot-password {
+  text-align: center;
+  margin: 12px 0;
+}
+
+.forgot-password a {
+  color: #00376b;
+  font-size: 12px;
+  line-height: 14px;
+  text-decoration: none;
+}
+
+.signup-container {
+  background-color: #fff;
+  border: 1px solid #dbdbdb;
+  border-radius: 1px;
+  padding: 10px 0;
+  margin-bottom: 10px;
+  text-align: center;
+  width: 100%;
+}
+
+.signup-container p {
+  color: #262626;
+  font-size: 14px;
+  margin: 15px;
+}
+
+.signup-container a {
+  color: #0095f6;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.app-download {
+  text-align: center;
+  margin: 10px 0;
+  width: 100%;
+}
+
+.app-download p {
+  margin: 10px 20px;
+  font-size: 14px;
+}
+
+.app-download-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.app-store-badge,
+.google-play-badge {
+  height: 40px;
+  margin: 5px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  width: 136px;
+}
+
+@media (max-width: 375px) {
+  .app-store-badge,
+  .google-play-badge {
+    width: 120px;
+  }
+}
+
+.app-store-badge {
+  background-image: url('https://www.instagram.com/static/images/appstore-install-badges/badge_ios_english-en.png/180ae7a0bcf7.png');
+}
+
+.google-play-badge {
+  background-image: url('https://www.instagram.com/static/images/appstore-install-badges/badge_android_english-en.png/e9cd846dc748.png');
+}
+
+/* Footer */
+.instagram-footer {
+  padding: 0 16px;
+  margin-bottom: 52px;
+  width: 100%;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0 auto;
+  max-width: 935px;
+}
+
+.footer-links a {
+  color: #8e8e8e;
+  font-size: 12px;
+  margin: 0 8px 12px;
+  text-decoration: none;
+}
+
+@media (max-width: 450px) {
+  .footer-links a {
+    margin: 0 4px 8px;
+    font-size: 11px;
+  }
+}
+
+.copyright {
+  color: #8e8e8e;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 12px;
+  justify-content: center;
+  margin-top: 12px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 450px) {
+  .copyright {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .copyright select {
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+}
+
+.copyright select {
+  background: none;
+  border: none;
+  color: #8e8e8e;
+  cursor: pointer;
+  font-size: 12px;
+  margin-right: 16px;
+}
+
+/* Error page styling */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #fafafa;
+  padding: 0 20px;
+}
+
+.error-page {
+  background: #fff;
+  border: 1px solid #dbdbdb;
+  border-radius: 5px;
+  padding: 20px;
+  text-align: center;
+  width: 350px;
+  max-width: 100%;
+}
+
+@media (min-width: 450px) {
+  .error-page {
+    padding: 40px;
+  }
+}
+
+.error-icon {
+  margin: 0 auto 20px;
+  width: 96px;
+  max-width: 100%;
+}
+
+.error-page h2 {
+  color: #262626;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.error-page p {
+  color: #8e8e8e;
+  font-size: 14px;
+  line-height: 18px;
+  margin-bottom: 24px;
+}
+
+.try-again-btn {
+  background-color: #0095f6;
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 5px 9px;
+  text-align: center;
+  width: 100%;
+  height: 32px;
+}
